@@ -1,7 +1,7 @@
 __TOC__
 ===Функціональні вимоги до системи===
 
-При запуску програми висвітлюватиметься міні візуалізація, де буде зрозуміла інструкція для користування. Основні типи користувачів програми: Організатор, Користувач
+При запуску програми висвітлюватиметься міні візуалізація, де буде зрозуміла інструкція для користування. Основні типи користувачів програми: Організатор, Користувач.
 
 1. Запит на аналіз:
 
@@ -49,3 +49,76 @@ __TOC__
     3.2 Ніде не мають зберігатися дані про запити Організатора. Пріорітет - високий.
 
 ===Опис вхідних даних===
+====приклад json файлу взятого за допомогою API Bandsintown за артистом:====
+ 
+   {"thumb_url": "https://s3.amazonaws.com/bit-photos/thumb/8991744.jpeg",
+    "mbid": "8a191955-9486-4619-bcfc-e3c01ffe1e8c",
+    "facebook_page_url": "http://www.facebook.com/8992692902",
+    "image_url": "https://s3.amazonaws.com/bit-photos/large/8991744.jpeg",
+    "name": "LP",
+    "id": "325203",
+    "tracker_count": 166687,
+    "upcoming_event_count": 41,}
+====приклад-вирізка з json файлу взятого за допомогою API Bandsintown про події:====
+       {"id": "100444655",
+        "artist_id": "325203",
+        "url": "https://www.bandsintown.com/e/100444655?
+        "on_sale_datetime": "",
+        "datetime": "2019-03-09T20:00:11",
+        "description": "",
+        "venue": {
+            "country": "United States",
+            "city": "Los Angeles",
+            "latitude": "34.0625448",
+            "name": "The Wiltern",
+            "region": "CA",
+            "longitude": "-118.3089341"
+        },
+        "lineup": [
+            "LP"
+        ],
+        "offers": [
+            {
+                "type": "Tickets",
+                "url": "https://www.bandsintown.com/t/100444655?
+                "status": "available"
+            }
+====приклад виклику json файлу з Spotify про артиста:====
+   {"external_urls": {
+        "spotify": "https://open.spotify.com/artist/0J7U24vlOOIeMpuaO6Q85A"
+    },
+    "followers": {
+        "href": null,
+        "total": 831745
+    },
+    "genres": [
+        "indie rock"
+    ],
+    "href": "https://api.spotify.com/v1/artists/0J7U24vlOOIeMpuaO6Q85A",
+    "id": "0J7U24vlOOIeMpuaO6Q85A",
+    "images": [
+        {
+            "height": 640,
+            "url": "https://i.scdn.co/image/a14b2160a280694d414afae2d08d52a8e894c8c6",
+            "width": 640
+        },
+        {
+            "height": 320,
+            "url": "https://i.scdn.co/image/14b2ba23dec091cb39b253b4add12180c2b3ed74",
+            "width": 320
+        },
+        {
+            "height": 160,
+            "url": "https://i.scdn.co/image/00c16ca20d4b3756844658881e32f2f3200d5bf8",
+            "width": 160
+        }
+    ],
+    "name": "LP",
+    "popularity": 73,
+    "type": "artist",
+    "uri": "spotify:artist:0J7U24vlOOIeMpuaO6Q85A"}
+====такого ж типу файли про топ треки та пов'язаних артистів зі Spotify====
+===Опис можливостей модулів, бібліотек, які будуть використовуватися для роботи з даними у програмі, що проектується===
+Поки що, виникала потреба лише у використанні таких бібліотек:
+#json
+#requests
