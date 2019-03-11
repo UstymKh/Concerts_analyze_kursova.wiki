@@ -60,29 +60,49 @@ __TOC__
 * Можлива відмова у доступу до API сайту Bandsintown, що зменшить чіткість локацій проведення концертів
 * Можлива відсутність даних про локації фоловерів групи, тому це не входить до обов'язкових функцій проекту
 ===Опис функціональних можливостей API===
-Bandsintown:
-<nowiki>import requests</nowiki>
-<nowiki>import json</nowiki>
+====Bandsintown:====
+API Bandsintown призначений для корпоративних партнерів і виконавців з веб-сайтами, медіа-програвачами та / або мобільними додатками, які хотіли б перелічити події виконавця та надати користувачам можливість купувати квитки та RSVP на ці події.
 
-<nowiki>headers = {</nowiki>
-    <nowiki>'accept': 'application/json',</nowiki>
-<nowiki>}</nowiki>
-<nowiki></nowiki>
-<nowiki>params = (</nowiki>
-    <nowiki>('app_id', '1e884715ccecaacd0591f4881b064a43'),</nowiki>
-    <nowiki>('data', 'all')</nowiki>
-<nowiki>)</nowiki>
-<nowiki>url = 'https://rest.bandsintown.com/artists/'</nowiki>
-<nowiki>name_of_artist = input("Write tha name of artist: ")</nowiki>
-<nowiki>name_of_artist.replace(" ", "%20")</nowiki>
-<nowiki>name_of_artist.replace("/", "%252F")</nowiki>
-<nowiki>name_of_artist.replace("?", "%253F")</nowiki>
-<nowiki>name_of_artist.replace("*", "%252A")</nowiki>
-<nowiki>name_of_artist.replace("'", "%27C")</nowiki>
-<nowiki>url += name_of_artist</nowiki>
-<nowiki>url += "/events"</nowiki>
-<nowiki>response = requests.get(url, headers=headers, params=params)</nowiki>
+Він пропонує доступ лише для читання інформації про виконавця та подій виконавця:
 
-<nowiki>file = open("request_events.json", "w")</nowiki>
-<nowiki>json.dump(response.json(), file, ensure_ascii=False, indent=4)</nowiki>
-<nowiki>file.</nowiki>
+Інформація про виконавця: повертає посилання на сторінку виконавця Bandsintown, посилання на фотографію виконавця, поточну кількість трекерів та інше
+події виконавця: повертає список подій, включаючи дату та час, назву місця та місце розташування, посилання на квитки, склад, опис та посилання на сторінку подій Bandsintown
+Ви можете вказати, чи бажаєте ви лише повернути майбутні події, минулі події, всі події або події в межах даного діапазону дат.
+
+[https://rest.bandsintown.com/artists/arctic%20monkeys?app_id=1e884715ccecaacd0591f4881b064a43 Лінк на json]
+
+====Spotify:====
+За допомогою веб-API Spotify, зовнішні програми отримують вміст Spotify, наприклад, дані альбому та списки відтворення. Щоб отримати доступ до даних, пов'язаних з користувачем, через веб-API, програма повинна бути уповноважена користувачем для доступу до цієї конкретної інформації.
+
+[https://api.spotify.com/v1/artists/%7B0OdUWJ0sBjDrqHygGUXeCF%7D Лінк на json]
+
+Може бути відмовлено через зміну токену
+
+====Приклад програми, що викликає дані:====
+<pre>
+import requests
+import json
+
+headers = {
+    'accept': 'application/json',
+}
+
+params = (
+    ('app_id', '1e884715ccecaacd0591f4881b064a43'),
+    ('data', 'all')
+)
+url = 'https://rest.bandsintown.com/artists/'
+name_of_artist = input("Write tha name of artist: ")
+name_of_artist.replace(" ", "%20")
+name_of_artist.replace("/", "%252F")
+name_of_artist.replace("?", "%253F")
+name_of_artist.replace("*", "%252A")
+name_of_artist.replace("'", "%27C")
+url += name_of_artist
+url += "/events"
+response = requests.get(url, headers=headers, params=params)
+
+file = open("request_events.json", "w")
+json.dump(response.json(), file, ensure_ascii=False, indent=4)
+file.close()
+</pre>
