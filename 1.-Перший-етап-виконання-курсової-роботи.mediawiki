@@ -60,7 +60,29 @@ __TOC__
 * Можлива відмова у доступу до API сайту Bandsintown, що зменшить чіткість локацій проведення концертів
 * Можлива відсутність даних про локації фоловерів групи, тому це не входить до обов'язкових функцій проекту
 ===Опис функціональних можливостей API===
-використання API до даних з таких фірм:
-1. Bandsintown
-2. SoundCloud
-3. Spotify
+Bandsintown:
+<nowiki>import requests</nowiki>
+<nowiki>import json</nowiki>
+
+<nowiki>headers = {</nowiki>
+    <nowiki>'accept': 'application/json',</nowiki>
+<nowiki>}</nowiki>
+<nowiki></nowiki>
+<nowiki>params = (</nowiki>
+    <nowiki>('app_id', '1e884715ccecaacd0591f4881b064a43'),</nowiki>
+    <nowiki>('data', 'all')</nowiki>
+<nowiki>)</nowiki>
+<nowiki>url = 'https://rest.bandsintown.com/artists/'</nowiki>
+<nowiki>name_of_artist = input("Write tha name of artist: ")</nowiki>
+<nowiki>name_of_artist.replace(" ", "%20")</nowiki>
+<nowiki>name_of_artist.replace("/", "%252F")</nowiki>
+<nowiki>name_of_artist.replace("?", "%253F")</nowiki>
+<nowiki>name_of_artist.replace("*", "%252A")</nowiki>
+<nowiki>name_of_artist.replace("'", "%27C")</nowiki>
+<nowiki>url += name_of_artist</nowiki>
+<nowiki>url += "/events"</nowiki>
+<nowiki>response = requests.get(url, headers=headers, params=params)</nowiki>
+
+<nowiki>file = open("request_events.json", "w")</nowiki>
+<nowiki>json.dump(response.json(), file, ensure_ascii=False, indent=4)</nowiki>
+<nowiki>file.</nowiki>
